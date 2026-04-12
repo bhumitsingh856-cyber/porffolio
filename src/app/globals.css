@@ -1,26 +1,356 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ══════════════════════════════════════════
+   CODE IMPORT SYNTAX THEME
+   ══════════════════════════════════════════ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Force Dark Theme */
+@layer base {
+  html {
+    background-color: #0a0e27 !important;
+    color-scheme: dark;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: #0a0e27 !important;
+    color: #e0e0e0;
   }
 }
 
+/* Import Syntax Theme Variables */
+:root {
+  --background: #0a0e27;
+  --foreground: #e0e0e0;
+  --code-keyword: #3b82f6;
+  --code-string: #00ff41;
+  --code-variable: #a78bfa;
+  --code-function: #8b5cf6;
+  --code-comment: #6b7280;
+  --code-decorator: #ec4899;
+  --code-type: #06b6d4;
+  --code-operator: #f59e0b;
+  --glass-bg: rgba(59, 130, 246, 0.04);
+  --glass-border: rgba(59, 130, 246, 0.12);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: #0a0e27;
+  --color-foreground: #e0e0e0;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Fira Code', 'JetBrains Mono', 'IBM Plex Mono', monospace;
+  background-color: #0a0e27 !important;
+  background-image:
+    /* Subtle grid pattern */
+    linear-gradient(rgba(59, 130, 246, 0.01) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.01) 1px, transparent 1px),
+    /* Gradient ambient */
+    radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.02) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(236, 72, 153, 0.02) 0%, transparent 50%) !important;
+  background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+  color: #e0e0e0;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Selection Styling — Code blue */
+::selection {
+  background: #3b82f6;
+  color: #0a0e27;
+}
+
+/* Terminal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f1629;
+  border-left: 1px solid rgba(59, 130, 246, 0.06);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+  border-radius: 0px;
+  border: 1px solid rgba(0,0,0,0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #60a5fa, #a78bfa);
+}
+
+/* Typography — Monospace Terminal */
+h1, h2, h3 {
+  letter-spacing: 0.02em;
+  font-weight: 700;
+  font-family: 'Fira Code', 'JetBrains Mono', monospace;
+}
+
+/* Code Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  50% {
+    background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 50%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* CRT Scanline overlay — very subtle */
+.crt-scanlines::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(59, 130, 246, 0.005) 2px,
+    rgba(59, 130, 246, 0.005) 4px
+  );
+  opacity: 0.4;
+}
+
+/* Smooth Transitions */
+* {
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Navbar Mix Blend */
+.navbar-overlay {
+  mix-blend-mode: normal;
+}
+
+/* Glow Effects — Code Theme */
+.glow-blue {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.2), 0 0 60px rgba(59, 130, 246, 0.08);
+}
+
+.glow-purple {
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.2), 0 0 60px rgba(139, 92, 246, 0.08);
+}
+
+.glow-pink {
+  box-shadow: 0 0 30px rgba(236, 72, 153, 0.2), 0 0 60px rgba(236, 72, 153, 0.08);
+}
+
+/* Terminal blinking cursor */
+@keyframes terminal-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.terminal-cursor {
+  animation: terminal-blink 1s step-end infinite;
+}
+
+/* Matrix code rain background — very subtle ambient */
+@keyframes matrix-fall {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.04;
+  }
+  90% {
+    opacity: 0.04;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* Utility Classes for Animation Delays */
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Gradient Radial Pattern */
+@layer utilities {
+  .bg-gradient-radial {
+    background-image: radial-gradient(var(--tw-gradient-stops));
+  }
+}
+
+/* Section backgrounds — terminal style */
+section:nth-child(4) {
+  background: linear-gradient(135deg, rgba(0, 255, 65, 0.02) 0%, transparent 100%);
+}
+
+section:nth-child(5) {
+  background: linear-gradient(135deg, transparent 0%, rgba(34, 211, 238, 0.015) 100%);
+}
+
+section:nth-child(6) {
+  background: linear-gradient(
+    180deg,
+    rgba(167, 139, 250, 0.015) 0%,
+    rgba(0, 255, 65, 0.01) 100%
+  );
+}
+
+/* Force dark mode throughout */
+html.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#__next,
+main {
+  background-color: #050510 !important;
+  background-image:
+    linear-gradient(rgba(0, 255, 65, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.015) 1px, transparent 1px) !important;
+  background-size: 48px 48px !important;
+  color: #e0e0e0 !important;
+}
+
+/* Terminal command prefix styling */
+.terminal-prefix {
+  color: #00ff41;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+}
+
+.terminal-prefix::before {
+  content: '$ ';
+  color: #22d3ee;
+}
+
+/* Parallax layer helper */
+.parallax-layer {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Glitch effect for terminal feel */
+@keyframes glitch-terminal {
+  0%, 92%, 100% { transform: translate(0); opacity: 0; }
+  93% { transform: translate(2px, -1px); opacity: 0.8; }
+  95% { transform: translate(-1px, 1px) skewX(0.5deg); opacity: 0.6; }
+  97% { transform: translate(1px, 0); opacity: 0; }
+}
+
+/* Floating animation for tech icons */
+@keyframes float-a {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(10px, -8px) rotate(4deg); }
+  66% { transform: translate(-6px, 8px) rotate(-3deg); }
+}
+
+@keyframes float-b {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-12px, 9px) rotate(6deg); }
+}
+
+@keyframes fadeUpDown {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 0.55; transform: translateY(5px); }
+}
+
+/* ══════════════════════════════════════════
+   LIGHT MODE STYLES
+   ══════════════════════════════════════════ */
+
+html.light-mode {
+  color-scheme: light;
+}
+
+html.light-mode body {
+  background-color: #f5f5f7 !important;
+  color: #1a1a1a;
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+    radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(236, 72, 153, 0.03) 0%, transparent 50%) !important;
+}
+
+html.light-mode {
+  --background: #f5f5f7;
+  --foreground: #1a1a1a;
+}
+
+html.light-mode ::selection {
+  background: #3b82f6;
+  color: #f5f5f7;
+}
+
+html.light-mode ::-webkit-scrollbar-track {
+  background: #e8e8ea;
+  border-left: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+html.light-mode ::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+html.light-mode h1,
+html.light-mode h2,
+html.light-mode h3 {
+  color: #1a1a1a;
+}
+
+html.light-mode .crt-scanlines::after {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(59, 130, 246, 0.008) 2px,
+    rgba(59, 130, 246, 0.008) 4px
+  );
+  opacity: 0.2;
+}
+
+html.light-mode section {
+  background-color: #f5f5f7;
+}
+
+/* Light mode for code/terminal elements */
+html.light-mode .terminal-prefix {
+  color: #0066cc;
+}
+
+html.light-mode .terminal-prefix::before {
+  color: #00a6d6;
+}
+
+/* Light mode transitions */
+html.light-mode * {
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
 }
